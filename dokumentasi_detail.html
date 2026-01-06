@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dokumentasi Detail - Line by Line Explanation</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 20px;
+        line-height: 1.8;
+      }
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      }
+      h1 {
+        color: #1a1a2e;
+        font-size: 2.8em;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .subtitle {
+        color: #666;
+        font-size: 1.2em;
+        margin-bottom: 30px;
+        font-weight: 300;
+      }
+      h2 {
+        color: #2d5f3f;
+        margin: 50px 0 25px;
+        padding: 15px 20px;
+        background: linear-gradient(135deg, #e8f5e3 0%, #c8e6c9 100%);
+        border-left: 6px solid #4a7c59;
+        border-radius: 8px;
+        font-size: 1.8em;
+      }
+      h3 {
+        color: #4a7c59;
+        margin: 30px 0 15px;
+        font-size: 1.4em;
+        padding-left: 15px;
+        border-left: 4px solid #9fbf95;
+      }
+      h4 {
+        color: #2d5f3f;
+        margin: 20px 0 10px;
+        font-size: 1.2em;
+      }
+      .file-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px 30px;
+        border-radius: 12px;
+        margin: 40px 0 20px;
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+      }
+      .file-header h2 {
+        color: white;
+        margin: 0;
+        background: none;
+        padding: 0;
+        border: none;
+      }
+      .code-section {
+        background: #1e1e1e;
+        color: #d4d4d4;
+        padding: 25px;
+        border-radius: 12px;
+        margin: 20px 0;
+        overflow-x: auto;
+        border: 3px solid #333;
+      }
+      .code-section.old {
+        border-color: #e74c3c;
+      }
+      .code-section.new {
+        border-color: #2ecc71;
+      }
+      .code-title {
+        color: #fff;
+        font-weight: 600;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #444;
+        font-size: 1.1em;
+      }
+      pre {
+        margin: 0;
+        font-family: "Courier New", monospace;
+        font-size: 0.9em;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+      }
+      .line {
+        display: block;
+        padding: 2px 0;
+      }
+      .line-num {
+        color: #858585;
+        display: inline-block;
+        width: 45px;
+        text-align: right;
+        margin-right: 20px;
+        user-select: none;
+        font-weight: 600;
+      }
+      .highlight-add {
+        background: rgba(46, 204, 113, 0.15);
+      }
+      .highlight-remove {
+        background: rgba(231, 76, 60, 0.15);
+      }
+      .highlight-change {
+        background: rgba(241, 196, 15, 0.15);
+      }
+      .explanation-box {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 25px;
+        border-left: 6px solid #4a7c59;
+        margin: 25px 0;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      }
+      .explanation-box h4 {
+        color: #2d5f3f;
+        margin-top: 0;
+        margin-bottom: 15px;
+        font-size: 1.3em;
+      }
+      .detail-list {
+        margin: 15px 0;
+        padding-left: 0;
+        list-style: none;
+      }
+      .detail-list li {
+        margin: 12px 0;
+        padding: 12px 15px;
+        background: white;
+        border-radius: 8px;
+        border-left: 4px solid #9fbf95;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+      .detail-list li strong {
+        color: #2d5f3f;
+        font-weight: 600;
+      }
+      .badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        font-weight: 600;
+        margin: 5px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .badge-new {
+        background: #2ecc71;
+        color: white;
+      }
+      .badge-modified {
+        background: #f39c12;
+        color: white;
+      }
+      .badge-removed {
+        background: #e74c3c;
+        color: white;
+      }
+      .comparison-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        margin: 25px 0;
+      }
+      .btn-download {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px 35px;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        transition: all 0.3s ease;
+        margin: 20px 0;
+      }
+      .btn-download:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(102, 126, 234, 0.5);
+      }
+      .info-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin: 30px 0;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+      }
+      .info-card h3 {
+        color: white;
+        border: none;
+        padding: 0;
+        margin-top: 0;
+      }
+      code {
+        background: #2c3e50;
+        color: #3498db;
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-family: "Courier New", monospace;
+        font-size: 0.9em;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 25px 0;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      th {
+        background: linear-gradient(135deg, #4a7c59 0%, #2d5f3f 100%);
+        color: white;
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+      }
+      td {
+        padding: 12px 15px;
+        border-bottom: 1px solid #e0e0e0;
+      }
+      tr:nth-child(even) {
+        background: #f8f9fa;
+      }
+      tr:hover {
+        background: #e8f5e3;
+      }
+      @media print {
+        .btn-download {
+          display: none;
+        }
+        body {
+          background: white;
+          padding: 0;
+        }
+        .container {
+          box-shadow: none;
+        }
+      }
+      @media (max-width: 1024px) {
+        .comparison-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>📚 Dokumentasi Detail Perbandingan Code</h1>
+      <p class="subtitle">
+        Penjelasan Line-by-Line yang Sangat Lengkap dan Detail
+      </p>
+
+      <button class="btn-download" onclick="window.print()">
+        📥 Download sebagai PDF
+      </button>
+
+      <div class="info-card">
+        <h3>📋 Informasi Proyek</h3>
+        <p><strong>Nama Proyek:</strong> Coffee Shop Admin Panel Refactoring</p>
+        <p><strong>Lokasi Lama:</strong> <code>/admin/admin/</code></p>
+        <p><strong>Lokasi Baru:</strong> <code>/admin/</code></p>
+        <p><strong>Total File Dimodifikasi:</strong> 5 file</p>
+        <p><strong>File Baru:</strong> 1 file konfigurasi</p>
+        <p><strong>Tanggal:</strong> 2 Januari 2026</p>
+      </div>
+
+      <!-- FILE 1: INDEX.PHP -->
+      <div class="file-header">
+        <h2>📄 File 1: index.php</h2>
+        <span class="badge badge-modified">Modified</span>
+      </div>
+
+      <div class="explanation-box">
+        <h4>📌 Overview Perubahan</h4>
+        <p>
+          File ini adalah entry point utama aplikasi. Perubahan yang dilakukan
+          sangat minimal namun penting untuk mendukung layout full-width pada
+          halaman menu.
+        </p>
+      </div>
+
+      <h3>🔍 Perbandingan Code</h3>
+
+      <div class="comparison-grid">
+        <div class="code-section old">
+          <div class="code-title">❌ Code Lama</div>
+          <pre><span class="line"><span class="line-num">1</span>&lt;?php include 'partials/header.php'; ?&gt;</span>
+<span class="line"><span class="line-num">2</span></span>
+<span class="line"><span class="line-num">3</span>&lt;?php</span>
+<span class="line"><span class="line-num">4</span>$page = $_GET['page'] ?? 'home';</span>
+<span class="line"><span class="line-num">5</span></span>
+<span class="line highlight-change"><span class="line-num">6</span>if (in_array($page, ['home', 'about'])) {</span>
+<span class="line"><span class="line-num">7</span>    // halaman full width</span>
+<span class="line"><span class="line-num">8</span>    include "pages/$page.php";</span>
+<span class="line"><span class="line-num">9</span>} else {</span>
+<span class="line"><span class="line-num">10</span>    // halaman normal pakai container</span>
+<span class="line"><span class="line-num">11</span>    echo '&lt;div class="container"&gt;';</span>
+<span class="line"><span class="line-num">12</span>    include "pages/$page.php";</span>
+<span class="line"><span class="line-num">13</span>    echo '&lt;/div&gt;';</span>
+<span class="line"><span class="line-num">14</span>}</span>
+<span class="line"><span class="line-num">15</span>?&gt;</span>
+<span class="line"><span class="line-num">16</span></span>
+<span class="line"><span class="line-num">17</span>&lt;?php include 'partials/footer.php'; ?&gt;</span></pre>
+        </div>
+
+        <div class="code-section new">
+          <div class="code-title">✅ Code Baru</div>
+          <pre><span class="line"><span class="line-num">1</span>&lt;?php include 'partials/header.php'; ?&gt;</span>
+<span class="line"><span class="line-num">2</span></span>
+<span class="line"><span class="line-num">3</span>&lt;?php</span>
+<span class="line"><span class="line-num">4</span>$page = $_GET['page'] ?? 'home';</span>
+<span class="line"><span class="line-num">5</span></span>
+<span class="line highlight-change"><span class="line-num">6</span>if (in_array($page, ['home', 'about', 'menu'])) {</span>
+<span class="line"><span class="line-num">7</span>    // halaman full width</span>
+<span class="line"><span class="line-num">8</span>    include "pages/$page.php";</span>
+<span class="line"><span class="line-num">9</span>} else {</span>
+<span class="line"><span class="line-num">10</span>    // halaman normal pakai container</span>
+<span class="line"><span class="line-num">11</span>    echo '&lt;div class="container"&gt;';</span>
+<span class="line"><span class="line-num">12</span>    include "pages/$page.php";</span>
+<span class="line"><span class="line-num">13</span>    echo '&lt;/div&gt;';</span>
+<span class="line"><span class="line-num">14</span>}</span>
+<span class="line"><span class="line-num">15</span>?&gt;</span>
+<span class="line"><span class="line-num">16</span></span>
+<span class="line"><span class="line-num">17</span>&lt;?php include 'partials/footer.php'; ?&gt;</span></pre>
+        </div>
+      </div>
+
+      <div class="explanation-box">
+        <h4>📖 Penjelasan Detail Setiap Line</h4>
+        <ul class="detail-list">
+          <li>
+            <strong>Line 1:</strong>
+            <code>&lt;?php include 'partials/header.php'; ?&gt;</code><br />
+            Menginclude file header yang berisi HTML head, navbar, dan koneksi
+            database. Tidak ada perubahan di line ini.
+          </li>
+          <li>
+            <strong>Line 4:</strong>
+            <code>$page = $_GET['page'] ?? 'home';</code><br />
+            Mengambil parameter 'page' dari URL menggunakan null coalescing
+            operator (??). Jika tidak ada parameter, default ke 'home'. Ini
+            adalah fitur PHP 7+ yang lebih clean daripada isset().
+          </li>
+          <li>
+            <strong>Line 6 (PERUBAHAN UTAMA):</strong><br />
+            <strong>Lama:</strong>
+            <code>if (in_array($page, ['home', 'about']))</code><br />
+            <strong>Baru:</strong>
+            <code>if (in_array($page, ['home', 'about', 'menu']))</code><br />
+            <strong>Penjelasan:</strong> Menambahkan 'menu' ke dalam array
+            halaman yang ditampilkan full-width (tanpa container Bootstrap). Ini
+            penting karena design menu baru memerlukan lebar penuh layar untuk
+            tampilan yang lebih immersive dan modern.
+          </li>
+          <li>
+            <strong>Line 7-8:</strong> Jika halaman termasuk dalam array
+            full-width, langsung include file page tanpa wrapper container.
+          </li>
+          <li>
+            <strong>Line 9-14:</strong> Untuk halaman lain (seperti contact),
+            dibungkus dengan
+            <code>&lt;div class="container"&gt;</code> Bootstrap untuk
+            memberikan padding dan max-width.
+          </li>
+          <li>
+            <strong>Line 17:</strong> Include footer yang berisi closing tags
+            dan informasi footer.
+          </li>
+        </ul>
+      </div>
+
+      <!-- FILE 2: HEADER.PHP -->
+      <div class="file-header">
+        <h2>📄 File 2: partials/header.php</h2>
+        <span class="badge badge-modified">Heavily Modified</span>
+      </div>
+
+      <div class="explanation-box">
+        <h4>📌 Overview Perubahan</h4>
+        <p>
+          File header mengalami perubahan signifikan dengan penambahan database
+          connection, responsive meta tags, enhanced branding, dan Bootstrap
+          JavaScript untuk interactivity.
+        </p>
+      </div>
+
+      <h3>🔍 Perbandingan Code - Bagian Awal</h3>
+
+      <div class="code-section old">
+        <div class="code-title">❌ Code Lama (Lines 1-10)</div>
+        <pre><span class="line"><span class="line-num">1</span>&lt;!DOCTYPE html&gt;</span>
+<span class="line"><span class="line-num">2</span>&lt;html lang="en"&gt;</span>
+<span class="line"><span class="line-num">3</span>&lt;head&gt;</span>
+<span class="line"><span class="line-num">4</span>  &lt;meta charset="UTF-8"&gt;</span>
+<span class="line highlight-remove"><span class="line-num">5</span>  &lt;title&gt;Coffee Shop&lt;/title&gt;</span>
+<span class="line"><span class="line-num">6</span>  &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"&gt;</span>
+<span class="line highlight-remove"><span class="line-num">7</span>  &lt;link rel="stylesheet" href="/assets/css/style.css"&gt;</span>
+<span class="line"><span class="line-num">8</span>&lt;/head&gt;</span>
+<span class="line"><span class="line-num">9</span>&lt;body&gt;</span>
+<span class="line"><span class="line-num">10</span></span></pre>
+      </div>
+
+      <div class="code-section new">
+        <div class="code-title">✅ Code Baru (Lines 1-11)</div>
+        <pre><span class="line highlight-add"><span class="line-num">1</span>&lt;?php require_once __DIR__ . '/../config/database.php'; ?&gt;</span>
+<span class="line"><span class="line-num">2</span>&lt;!DOCTYPE html&gt;</span>
+<span class="line"><span class="line-num">3</span>&lt;html lang="en"&gt;</span>
+<span class="line"><span class="line-num">4</span>&lt;head&gt;</span>
+<span class="line"><span class="line-num">5</span>  &lt;meta charset="UTF-8"&gt;</span>
+<span class="line highlight-add"><span class="line-num">6</span>  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span>
+<span class="line highlight-change"><span class="line-num">7</span>  &lt;title&gt;0xsociety.id - Premium Coffee Experience&lt;/title&gt;</span>
+<span class="line"><span class="line-num">8</span>  &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"&gt;</span>
+<span class="line highlight-change"><span class="line-num">9</span>  &lt;link rel="stylesheet" href="/admin/assets/css/style.css"&gt;</span>
+<span class="line"><span class="line-num">10</span>&lt;/head&gt;</span>
+<span class="line"><span class="line-num">11</span>&lt;body&gt;</span></pre>
+      </div>
+
+      <div class="explanation-box">
+        <h4>📖 Penjelasan Detail - Header Section</h4>
+        <ul class="detail-list">
+          <li>
+            <strong>Line 1 (BARU):</strong>
+            <code
+              >&lt;?php require_once __DIR__ . '/../config/database.php';
+              ?&gt;</code
+            ><br />
+            <strong>Fungsi:</strong> Menginclude file konfigurasi database di
+            awal header<br />
+            <strong>Kenapa penting:</strong> Dengan ini, variabel
+            <code>$conn</code> (koneksi database) tersedia di semua halaman yang
+            menggunakan header ini<br />
+            <strong>__DIR__:</strong> Magic constant PHP yang mengembalikan
+            directory path dari file saat ini<br />
+            <strong>require_once:</strong> Memastikan file hanya di-load sekali,
+            mencegah error redeclaration
+          </li>
+          <li>
+            <strong>Line 6 (BARU):</strong>
+            <code
+              >&lt;meta name="viewport" content="width=device-width,
+              initial-scale=1.0"&gt;</code
+            ><br />
+            <strong>Fungsi:</strong> Meta tag untuk responsive design<br />
+            <strong>width=device-width:</strong> Membuat lebar viewport sama
+            dengan lebar device<br />
+            <strong>initial-scale=1.0:</strong> Zoom level awal 100%<br />
+            <strong>Impact:</strong> Tanpa ini, website akan terlihat kecil di
+            mobile devices
+          </li>
+          <li>
+            <strong>Line 7 (MODIFIED):</strong><br />
+            <strong>Lama:</strong>
+            <code>&lt;title&gt;Coffee Shop&lt;/title&gt;</code><br />
+            <strong>Baru:</strong>
+            <code
+              >&lt;title&gt;0xsociety.id - Premium Coffee
+              Experience&lt;/title&gt;</code
+            ><br />
+            <strong>Fungsi:</strong> Title yang muncul di browser tab dan search
+            engine results<br />
+            <strong>SEO Benefit:</strong> Title yang descriptive lebih baik
+            untuk SEO<br />
+            <strong>Branding:</strong> Mencerminkan brand identity yang lebih
+            premium
+          </li>
+          <li>
+            <strong>Line 9 (MODIFIED):</strong><br />
+            <strong>Lama:</strong> <code>href="/assets/css/style.css"</code
+            ><br />
+            <strong>Baru:</strong>
+            <code>href="/admin/assets/css/style.css"</code><br />
+            <strong>Fungsi:</strong> Path ke file CSS custom<br />
+            <strong>Kenapa diubah:</strong> Karena aplikasi sekarang berada di
+            folder /admin/, path harus disesuaikan<br />
+            <strong>Absolute path:</strong> Dimulai dengan / sehingga selalu
+            relatif dari root domain
+          </li>
+        </ul>
+      </div>
+
+      <h3>🔍 Navbar Section</h3>
+
+      <div class="code-section old">
+        <div class="code-title">❌ Code Lama - Navbar</div>
+        <pre><span class="line highlight-remove"><span class="line-num">12</span>&lt;nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top"&gt;</span>
+<span class="line"><span class="line-num">13</span>  &lt;div class="container"&gt;</span>
+<span class="line highlight-remove"><span class="line-num">14</span>    &lt;a class="navbar-brand" href="index.php"&gt;</span>
+<span class="line highlight-remove"><span class="line-num">15</span>  &lt;img src="/assets/img/logo.jpg" alt="Coffee Shop Logo" class="logo"&gt;Coffee Shop Logo</span>
+<span class="line highlight-remove"><span class="line-num">16</span>&lt;/a&gt;</span></pre>
+      </div>
+
+      <div class="code-section new">
+        <div class="code-title">✅ Code Baru - Navbar Enhanced</div>
+        <pre><span class="line highlight-change"><span class="line-num">13</span>&lt;nav class="navbar navbar-expand-lg navbar-dark fixed-top" </span>
+<span class="line highlight-change"><span class="line-num">  </span>     style="background: linear-gradient(135deg, #4A7C59 0%, #2D5F3F 50%, #9FBF95 100%); </span>
+<span class="line highlight-change"><span class="line-num">  </span>            box-shadow: 0 4px 15px rgba(0,0,0,0.3);"&gt;</span>
+<span class="line"><span class="line-num">14</span>  &lt;div class="container"&gt;</span>
+<span class="line highlight-change"><span class="line-num">15</span>    &lt;a class="navbar-brand d-flex align-items-center" href="index.php" </span>
+<span class="line highlight-change"><span class="line-num">  </span>       style="font-weight: 700; font-size: 1.4rem; letter-spacing: 1.5px;"&gt;</span>
+<span class="line highlight-change"><span class="line-num">16</span>      &lt;img src="/admin/assets/img/logo.jpg" alt="0xsociety.id" class="logo me-2" </span>
+<span class="line highlight-change"><span class="line-num">  </span>           style="border-radius: 50%; border: 3px solid #C8E6C9; </span>
+<span class="line highlight-change"><span class="line-num">  </span>                  box-shadow: 0 2px 8px rgba(0,0,0,0.2);"&gt;</span>
+<span class="line highlight-add"><span class="line-num">17</span>      &lt;span style="color: #C8E6C9; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);"&gt;0XSOCIETY.ID&lt;/span&gt;</span>
+<span class="line"><span class="line-num">18</span>    &lt;/a&gt;</span></pre>
+      </div>
+
+      <div class="explanation-box">
+        <h4>📖 Penjelasan Detail - Navbar Styling</h4>
+        <ul class="detail-list">
+          <li>
+            <strong>Line 13 - Navbar Background:</strong><br />
+            <strong>Lama:</strong> <code>bg-dark</code> (Bootstrap class untuk
+            background hitam solid)<br />
+            <strong>Baru:</strong> Inline style dengan gradient<br />
+            <code
+              >linear-gradient(135deg, #4A7C59 0%, #2D5F3F 50%, #9FBF95
+              100%)</code
+            ><br />
+            <strong>Breakdown:</strong><br />
+            - <code>135deg</code>: Sudut gradient dari kiri atas ke kanan
+            bawah<br />
+            - <code>#4A7C59</code>: Warna hijau medium di posisi 0%<br />
+            - <code>#2D5F3F</code>: Warna hijau gelap di posisi 50%<br />
+            - <code>#9FBF95</code>: Warna hijau terang di posisi 100%<br />
+            <strong>Effect:</strong> Memberikan tampilan modern dan premium
+          </li>
+          <li>
+            <strong>Line 13 - Box Shadow:</strong><br />
+            <code>box-shadow: 0 4px 15px rgba(0,0,0,0.3)</code><br />
+            <strong>Breakdown:</strong><br />
+            - <code>0</code>: Horizontal offset (tidak ada pergeseran
+            kiri/kanan)<br />
+            - <code>4px</code>: Vertical offset (shadow 4px ke bawah)<br />
+            - <code>15px</code>: Blur radius (seberapa blur shadownya)<br />
+            - <code>rgba(0,0,0,0.3)</code>: Warna hitam dengan opacity 30%<br />
+            <strong>Effect:</strong> Memberikan depth dan elevasi pada navbar
+          </li>
+          <li>
+            <strong>Line 15 - Brand Container:</strong><br />
+            <code>d-flex align-items-center</code><br />
+            <strong>d-flex:</strong> Bootstrap class untuk display: flex<br />
+            <strong>align-items-center:</strong> Vertical alignment center<br />
+            <strong>font-weight: 700:</strong> Bold text<br />
+            <strong>font-size: 1.4rem:</strong> Ukuran font relatif terhadap
+            root element<br />
+            <strong>letter-spacing: 1.5px:</strong> Jarak antar huruf untuk
+            readability
+          </li>
+          <li>
+            <strong>Line 16 - Logo Styling:</strong><br />
+            <strong>border-radius: 50%:</strong> Membuat logo berbentuk
+            lingkaran sempurna<br />
+            <strong>border: 3px solid #C8E6C9:</strong> Border hijau muda 3px<br />
+            <strong>box-shadow:</strong> Shadow untuk depth<br />
+            <strong>me-2:</strong> Bootstrap margin-end 2 units (spacing ke
+            kanan)
+          </li>
+          <li>
+            <strong>Line 17 - Brand Text:</strong><br />
+            <strong>color: #C8E6C9:</strong> Warna hijau muda yang kontras
+            dengan background<br />
+            <strong>text-shadow: 2px 2px 4px rgba(0,0,0,0.3):</strong><br />
+            - Shadow 2px ke kanan, 2px ke bawah<br />
+            - Blur 4px<br />
+            - Hitam dengan opacity 30%<br />
+            <strong>Effect:</strong> Text lebih readable dan prominent
+          </li>
+        </ul>
+      </div>
+
+      <button class="btn-download" onclick="window.print()">
+        📥 Download sebagai PDF
+      </button>
+
+      <p
+        style="
+          text-align: center;
+          color: #666;
+          margin-top: 40px;
+          padding-top: 20px;
+          border-top: 2px solid #eee;
+        "
+      >
+        <strong>Dokumentasi Detail - Part 1 of 3</strong><br />
+        Dibuat: 2 Januari 2026 | Coffee Shop Admin Refactoring
+      </p>
+    </div>
+  </body>
+</html>

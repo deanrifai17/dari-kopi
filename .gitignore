@@ -1,0 +1,28 @@
+# OS files
+Thumbs.db
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/
+
+# PHP dependencies
+/vendor/
+
+# Node
+/node_modules/
+
+# Environment
+.env
+
+# Logs
+error_log
+
+# Composer
+/composer.lock
+
+# XAMPP specific
+/tmp/
+
+# Ignore database export files
+*.sql

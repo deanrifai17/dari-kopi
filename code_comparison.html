@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perbandingan Code - Admin Coffee Shop</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: #f5f5f5;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        padding: 40px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        color: #2d5f3f;
+        border-bottom: 4px solid #4a7c59;
+        padding-bottom: 15px;
+        margin-bottom: 30px;
+        font-size: 2.5em;
+      }
+
+      h2 {
+        color: #4a7c59;
+        margin-top: 40px;
+        margin-bottom: 20px;
+        font-size: 1.8em;
+        border-left: 5px solid #9fbf95;
+        padding-left: 15px;
+      }
+
+      h3 {
+        color: #2d5f3f;
+        margin-top: 25px;
+        margin-bottom: 15px;
+        font-size: 1.3em;
+      }
+
+      .summary {
+        background: linear-gradient(135deg, #e8f5e3 0%, #c8e6c9 100%);
+        padding: 25px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        border-left: 5px solid #4a7c59;
+      }
+
+      .summary h3 {
+        margin-top: 0;
+        color: #2d5f3f;
+      }
+
+      .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        background: white;
+      }
+
+      .comparison-table th {
+        background: #4a7c59;
+        color: white;
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+      }
+
+      .comparison-table td {
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        vertical-align: top;
+      }
+
+      .comparison-table tr:nth-child(even) {
+        background: #f9f9f9;
+      }
+
+      .old-code {
+        background: #ffe6e6;
+        border-left: 3px solid #ff4444;
+      }
+
+      .new-code {
+        background: #e6ffe6;
+        border-left: 3px solid #44ff44;
+      }
+
+      code {
+        background: #f4f4f4;
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-family: "Courier New", monospace;
+        font-size: 0.9em;
+      }
+
+      pre {
+        background: #2b2b2b;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 5px;
+        overflow-x: auto;
+        margin: 10px 0;
+        font-size: 0.85em;
+        line-height: 1.4;
+      }
+
+      .line-number {
+        color: #666;
+        display: inline-block;
+        width: 40px;
+        text-align: right;
+        margin-right: 10px;
+        user-select: none;
+      }
+
+      .highlight {
+        background: #fff3cd;
+        padding: 2px 4px;
+        border-radius: 3px;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        font-weight: 600;
+        margin-right: 5px;
+      }
+
+      .badge-new {
+        background: #28a745;
+        color: white;
+      }
+
+      .badge-modified {
+        background: #ffc107;
+        color: #333;
+      }
+
+      .badge-removed {
+        background: #dc3545;
+        color: white;
+      }
+
+      .file-section {
+        margin-bottom: 50px;
+        page-break-inside: avoid;
+      }
+
+      .explanation {
+        background: #f8f9fa;
+        padding: 15px;
+        border-left: 4px solid #4a7c59;
+        margin: 15px 0;
+        border-radius: 5px;
+      }
+
+      .explanation h4 {
+        color: #2d5f3f;
+        margin-bottom: 10px;
+      }
+
+      ul {
+        margin-left: 20px;
+        margin-top: 10px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      .download-btn {
+        background: linear-gradient(135deg, #4a7c59 0%, #2d5f3f 100%);
+        color: white;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1em;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(74, 124, 89, 0.3);
+        transition: all 0.3s ease;
+        display: inline-block;
+        text-decoration: none;
+        margin: 20px 0;
+      }
+
+      .download-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(74, 124, 89, 0.4);
+      }
+
+      @media print {
+        body {
+          background: white;
+          padding: 0;
+        }
+
+        .container {
+          box-shadow: none;
+          padding: 20px;
+        }
+
+        .download-btn {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>📊 Dokumentasi Perbandingan Code</h1>
+      <p style="color: #666; font-size: 1.1em; margin-bottom: 30px">
+        Coffee Shop Admin Panel - Refactoring & Modernization
+      </p>
+
+      <button class="download-btn" onclick="window.print()">
+        📥 Download sebagai PDF
+      </button>
+
+      <div class="summary">
+        <h3>📋 Ringkasan Perubahan</h3>
+        <p><strong>Lokasi Code Lama:</strong> <code>/admin/admin/</code></p>
+        <p><strong>Lokasi Code Baru:</strong> <code>/admin/</code></p>
+        <p><strong>Total File Dimodifikasi:</strong> 5 file utama</p>
+        <p><strong>File Baru Ditambahkan:</strong> 2 file konfigurasi</p>
+        <p>
+          <strong>Peningkatan:</strong> Modularisasi, Konfigurasi Terpusat,
+          Design Modern
+        </p>
+      </div>
+
+      <h2>🎯 Perubahan Utama</h2>
+
+      <table class="comparison-table">
+        <tr>
+          <th style="width: 30%">Aspek</th>
+          <th style="width: 35%">Code Lama</th>
+          <th style="width: 35%">Code Baru</th>
+        </tr>
+        <tr>
+          <td><strong>Struktur</strong></td>
+          <td class="old-code">Monolitik, semua code dalam satu file</td>
+          <td class="new-code">Modular dengan file konfigurasi terpisah</td>
+        </tr>
+        <tr>
+          <td><strong>Database Connection</strong></td>
+          <td class="old-code">Tidak ada di header</td>
+          <td class="new-code">Include di header.php (line 1)</td>
+        </tr>
+        <tr>
+          <td><strong>Design</strong></td>
+          <td class="old-code">Simple, minimal styling</td>
+          <td class="new-code">Modern dengan gradient, animasi, responsive</td>
+        </tr>
+        <tr>
+          <td><strong>Menu Display</strong></td>
+          <td class="old-code">Simple query tanpa kategori ordering</td>
+          <td class="new-code">Kategori terurut dengan collapsible sections</td>
+        </tr>
+        <tr>
+          <td><strong>Konfigurasi</strong></td>
+          <td class="old-code">Hardcoded dalam file</td>
+          <td class="new-code">
+            File konfigurasi terpisah (category_config.php)
+          </td>
+        </tr>
+      </table>
+
+      <!-- FILE 1: INDEX.PHP -->
+      <div class="file-section">
+        <h2>📄 File 1: index.php</h2>
+        <span class="badge badge-modified">MODIFIED</span>
+
+        <h3>Code Lama (admin/admin/index.php)</h3>
+        <pre><span class="line-number">6:</span> if (in_array($page, ['home', 'about'])) {</pre>
+
+        <h3>Code Baru (admin/index.php)</h3>
+        <pre><span class="line-number">6:</span> if (in_array($page, ['home', 'about', 'menu'])) {</pre>
+
+        <div class="explanation">
+          <h4>🔍 Penjelasan Perubahan:</h4>
+          <ul>
+            <li>
+              <strong>Line 6:</strong> Menambahkan <code>'menu'</code> ke dalam
+              array halaman full-width
+            </li>
+            <li>
+              <strong>Fungsi:</strong> Halaman menu sekarang ditampilkan
+              full-width tanpa container Bootstrap
+            </li>
+            <li>
+              <strong>Alasan:</strong> Design menu baru memerlukan lebar penuh
+              untuk tampilan yang lebih immersive
+            </li>
+            <li>
+              <strong>Impact:</strong> Menu page tidak dibungkus dengan
+              <code>&lt;div class="container"&gt;</code>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- FILE 2: HEADER.PHP -->
+      <div class="file-section">
+        <h2>📄 File 2: partials/header.php</h2>
+        <span class="badge badge-modified">MODIFIED</span>
+
+        <h3>Perubahan Utama:</h3>
+
+        <table class="comparison-table">
+          <tr>
+            <th>Line</th>
+            <th>Code Lama</th>
+            <th>Code Baru</th>
+            <th>Penjelasan</th>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td class="old-code">Tidak ada</td>
+            <td class="new-code">
+              <code
+                >&lt;?php require_once __DIR__ . '/../config/database.php';
+                ?&gt;</code
+              >
+            </td>
+            <td>
+              Menambahkan koneksi database di header agar tersedia di semua
+              halaman
+            </td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td class="old-code">Tidak ada viewport meta</td>
+            <td class="new-code">
+              <code
+                >&lt;meta name="viewport" content="width=device-width,
+                initial-scale=1.0"&gt;</code
+              >
+            </td>
+            <td>Menambahkan responsive viewport untuk mobile compatibility</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td class="old-code"><code>Coffee Shop</code></td>
+            <td class="new-code">
+              <code>0xsociety.id - Premium Coffee Experience</code>
+            </td>
+            <td>Update title yang lebih descriptive dan SEO-friendly</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td class="old-code"><code>/assets/css/style.css</code></td>
+            <td class="new-code"><code>/admin/assets/css/style.css</code></td>
+            <td>Path absolut yang benar untuk deployment</td>
+          </tr>
+          <tr>
+            <td>13</td>
+            <td class="old-code"><code>bg-dark</code></td>
+            <td class="new-code">Inline style dengan gradient</td>
+            <td>Custom gradient background untuk navbar yang lebih menarik</td>
+          </tr>
+          <tr>
+            <td>15-17</td>
+            <td class="old-code">Simple brand text</td>
+            <td class="new-code">
+              Brand dengan logo styling dan shadow effects
+            </td>
+            <td>Enhanced branding dengan visual effects</td>
+          </tr>
+          <tr>
+            <td>20-22</td>
+            <td class="old-code">Tidak ada</td>
+            <td class="new-code">Navbar toggler button</td>
+            <td>Mobile hamburger menu untuk responsive design</td>
+          </tr>
+          <tr>
+            <td>52</td>
+            <td class="old-code">Tidak ada</td>
+            <td class="new-code">Bootstrap JS Bundle</td>
+            <td>
+              JavaScript untuk interactive components (collapse, navbar toggle)
+            </td>
+          </tr>
+        </table>
+
+        <div class="explanation">
+          <h4>🎨 Styling Changes Detail:</h4>
+          <ul>
+            <li>
+              <strong>Navbar Background:</strong> Dari
+              <code>bg-dark</code> menjadi gradient
+              <code
+                >linear-gradient(135deg, #4A7C59 0%, #2D5F3F 50%, #9FBF95
+                100%)</code
+              >
+            </li>
+            <li>
+              <strong>Logo Styling:</strong> Ditambahkan border-radius 50%,
+              border 3px, dan box-shadow
+            </li>
+            <li>
+              <strong>Nav Links:</strong> Inline styles untuk font-weight,
+              transition, dan padding
+            </li>
+            <li>
+              <strong>Responsive:</strong> Collapse navbar untuk mobile dengan
+              <code>data-bs-toggle="collapse"</code>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- FILE 3: FOOTER.PHP -->
+      <div class="file-section">
+        <h2>📄 File 3: partials/footer.php</h2>
+        <span class="badge badge-modified">MODIFIED</span>
+
+        <h3>Code Lama (9 lines)</h3>
+        <pre><span class="line-number">3:</span> &lt;footer class="bg-dark text-white text-center py-3"&gt;
+<span class="line-number">4:</span>   © &lt;?= date('Y'); ?&gt; Coffee Shop. All rights reserved.
+<span class="line-number">5:</span> &lt;/footer&gt;</pre>
+
+        <h3>Code Baru (78 lines)</h3>
+        <pre><span class="line-number">3:</span> &lt;footer class="footer-modern text-white pt-5 pb-3" 
+<span class="line-number">4:</span>   style="background: linear-gradient(135deg, #2D5F3F 0%, #4A7C59 100%);"&gt;
+<span class="line-number">5-48:</span>   [4 kolom: About, Quick Links, Opening Hours, Contact]
+<span class="line-number">64-74:</span>   [Custom CSS untuk hover effects]</pre>
+
+        <div class="explanation">
+          <h4>🔍 Perubahan Detail:</h4>
+          <ul>
+            <li>
+              <strong>Line 3:</strong> Class dari <code>bg-dark</code> →
+              <code>footer-modern</code> dengan gradient background
+            </li>
+            <li>
+              <strong>Line 7-16:</strong>
+              <span class="badge badge-new">NEW</span> Kolom About dengan social
+              media links (📘📷🐦💬)
+            </li>
+            <li>
+              <strong>Line 19-27:</strong>
+              <span class="badge badge-new">NEW</span> Quick Links navigation
+            </li>
+            <li>
+              <strong>Line 30-37:</strong>
+              <span class="badge badge-new">NEW</span> Opening Hours information
+            </li>
+            <li>
+              <strong>Line 40-47:</strong>
+              <span class="badge badge-new">NEW</span> Contact information
+              dengan emoji icons
+            </li>
+            <li>
+              <strong>Line 64-74:</strong>
+              <span class="badge badge-new">NEW</span> Custom CSS untuk hover
+              effects dan transitions
+            </li>
+            <li>
+              <strong>Fungsi:</strong> Footer sekarang informatif dengan 4 kolom
+              yang berisi informasi lengkap
+            </li>
+            <li>
+              <strong>Responsive:</strong> Menggunakan Bootstrap grid (col-lg-4,
+              col-md-6) untuk mobile adaptation
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- FILE 4: HOME.PHP -->
+      <div class="file-section">
+        <h2>📄 File 4: pages/home.php</h2>
+        <span class="badge badge-modified">MODIFIED</span>
+
+        <h3>Perbandingan Ukuran:</h3>
+        <table class="comparison-table">
+          <tr>
+            <th>Metric</th>
+            <th>Code Lama</th>
+            <th>Code Baru</th>
+          </tr>
+          <tr>
+            <td>Total Lines</td>
+            <td class="old-code">9 lines</td>
+            <td class="new-code">121 lines</td>
+          </tr>
+          <tr>
+            <td>Sections</td>
+            <td class="old-code">1 (Hero only)</td>
+            <td class="new-code">3 (Hero, Features, Menu Highlight)</td>
+          </tr>
+        </table>
+
+        <div class="explanation">
+          <h4>📋 Struktur Baru:</h4>
+
+          <h4>1️⃣ Hero Section (Line 2-16)</h4>
+          <ul>
+            <li>
+              <strong>Old:</strong> Simple
+              <code>&lt;section class="home-hero"&gt;</code> dengan text statis
+            </li>
+            <li>
+              <strong>New:</strong>
+              <code>&lt;section class="hero-section"&gt;</code> dengan overlay,
+              container, dan responsive grid
+            </li>
+            <li>
+              <strong>Content:</strong> "0xsociety.id" dengan tagline "Where
+              Craftsmanship Meets Connection"
+            </li>
+            <li>
+              <strong>Styling:</strong> <code>display-1 fw-bold</code>, z-index
+              layering, fade-in animation
+            </li>
+          </ul>
+
+          <h4>
+            2️⃣ Features Section (Line 19-64)
+            <span class="badge badge-new">NEW</span>
+          </h4>
+          <ul>
+            <li>
+              <strong>Line 28-36:</strong> Feature Card 1 - "Premium Selection"
+              dengan gambar feature_quality.png
+            </li>
+            <li>
+              <strong>Line 39-48:</strong> Feature Card 2 - "Artisan Space"
+              dengan gambar feature_cozy.png
+            </li>
+            <li>
+              <strong>Line 51-61:</strong> Feature Card 3 - "Masterful Brewing"
+              dengan gambar feature_passion.png
+            </li>
+            <li>
+              <strong>Layout:</strong> Bootstrap grid
+              <code>row g-4</code> dengan 3 kolom (<code>col-md-4</code>)
+            </li>
+            <li>
+              <strong>Card Style:</strong>
+              <code>feature-card-premium h-100</code> untuk equal height
+            </li>
+          </ul>
+
+          <h4>
+            3️⃣ Menu Highlight Section (Line 67-120)
+            <span class="badge badge-new">NEW</span>
+          </h4>
+          <ul>
+            <li>
+              <strong>Line 75-83:</strong> Category Card - "Hot Brews"
+              (cat_hot_coffee.png)
+            </li>
+            <li>
+              <strong>Line 85-93:</strong> Category Card - "Cold Classics"
+              (cat_iced_coffee.png)
+            </li>
+            <li>
+              <strong>Line 95-103:</strong> Category Card - "Sweet Parings"
+              (cat_pastries.png)
+            </li>
+            <li>
+              <strong>Line 105-113:</strong> Category Card - "Curated Infusions"
+              (cat_non_coffee.png)
+            </li>
+            <li>
+              <strong>Line 117:</strong> CTA Button - "View Full Boutique Menu"
+              dengan class <code>btn-gold</code>
+            </li>
+            <li>
+              <strong>Design:</strong> Background images dengan overlay untuk
+              setiap kategori
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- FILE 5: MENU.PHP -->
+      <div class="file-section">
+        <h2>📄 File 5: pages/menu.php</h2>
+        <span class="badge badge-modified">MODIFIED</span>
+
+        <h3>Perbandingan Ukuran:</h3>
+        <table class="comparison-table">
+          <tr>
+            <th>Metric</th>
+            <th>Code Lama</th>
+            <th>Code Baru</th>
+          </tr>
+          <tr>
+            <td>Total Lines</td>
+            <td class="old-code">19 lines</td>
+            <td class="new-code">157 lines</td>
+          </tr>
+          <tr>
+            <td>Complexity</td>
+            <td class="old-code">Simple loop</td>
+            <td class="new-code">Kategori ordering + collapsible sections</td>
+          </tr>
+        </table>
+
+        <h3>Code Lama - Simple Approach:</h3>
+        <pre><span class="line-number">4:</span> $result = mysqli_query($conn, "SELECT * FROM menus");
+<span class="line-number">5:</span> while ($row = mysqli_fetch_assoc($result)) {
+<span class="line-number">7-16:</span>   [Simple Bootstrap card dengan image, name, description, price]
+<span class="line-number">17:</span> }</pre>
+
+        <h3>Code Baru - Advanced Approach:</h3>
+        <pre><span class="line-number">4:</span> $category_config = require_once __DIR__ . '/../config/category_config.php';
+<span class="line-number">5:</span> $category_order = $category_config['category_order'];
+<span class="line-number">8-12:</span> [Build ORDER BY clause dari config]
+<span class="line-number">15-16:</span> [Query categories dengan custom ordering]
+<span class="line-number">41-154:</span> [Loop categories → Loop menus dengan collapsible design]</pre>
+
+        <div class="explanation">
+          <h4>🔍 Analisis Line-by-Line Code Baru:</h4>
+
+          <h4>📦 Configuration Loading (Line 1-16)</h4>
+          <ul>
+            <li>
+              <strong>Line 4:</strong> Load
+              <code>category_config.php</code> menggunakan
+              <code>require_once</code>
+            </li>
+            <li>
+              <strong>Line 5:</strong> Extract <code>category_order</code> array
+              dari config
+            </li>
+            <li>
+              <strong>Line 8-11:</strong> Build SQL CASE statement untuk custom
+              ordering:
+              <pre>
+CASE category 
+  WHEN 'Classic Coffee' THEN 1 
+  WHEN 'Flavoured Latte' THEN 2 
+  ... 
+  ELSE 999 END</pre
+              >
+            </li>
+            <li>
+              <strong>Line 15-16:</strong> Query untuk mendapatkan distinct
+              categories dengan urutan custom
+            </li>
+            <li>
+              <strong>Fungsi:</strong> Kategori ditampilkan sesuai urutan yang
+              didefinisikan di config file
+            </li>
+          </ul>
+
+          <h4>🎨 Hero Section (Line 23-37)</h4>
+          <ul>
+            <li>
+              <strong>Line 23:</strong> Inline style untuk background image
+              <code>menu_hero_bg.png</code>
+            </li>
+            <li>
+              <strong>Line 24:</strong> Overlay dengan gradient dari
+              rgba(0,0,0,0.6) ke rgba(0,0,0,0.85)
+            </li>
+            <li>
+              <strong>Line 28-30:</strong> Title "Our Menu" dengan clamp
+              font-size untuk responsive
+            </li>
+            <li>
+              <strong>Line 31-33:</strong> Tagline "Crafted with Passion, Served
+              with Excellence"
+            </li>
+            <li>
+              <strong>Styling:</strong> letter-spacing, text-transform
+              uppercase, z-index layering
+            </li>
+          </ul>
+
+          <h4>🔄 Category Loop (Line 41-154)</h4>
+          <ul>
+            <li>
+              <strong>Line 41:</strong> Loop melalui setiap kategori hasil query
+            </li>
+            <li>
+              <strong>Line 43:</strong> Get category name dari database row
+            </li>
+            <li>
+              <strong>Line 44-49:</strong> Load config untuk kategori ini,
+              dengan fallback default jika tidak ada
+            </li>
+            <li>
+              <strong>Line 52-56:</strong> Query menu items untuk kategori ini,
+              diurutkan berdasarkan price dan name
+            </li>
+            <li>
+              <strong>Line 58:</strong> Hitung jumlah items dalam kategori
+            </li>
+            <li>
+              <strong>Line 60:</strong> Skip kategori jika tidak ada items
+            </li>
+            <li>
+              <strong>Line 63:</strong> Get category ID dari config untuk
+              collapsible target
+            </li>
+          </ul>
+
+          <h4>🎯 Category Header (Line 69-103)</h4>
+          <ul>
+            <li>
+              <strong>Line 70-75:</strong> Clickable header dengan
+              <code>data-bs-toggle="collapse"</code>
+            </li>
+            <li>
+              <strong>Line 78-80:</strong> Background image dari config dengan
+              cover sizing
+            </li>
+            <li>
+              <strong>Line 81-83:</strong> Gradient overlay untuk readability
+            </li>
+            <li>
+              <strong>Line 88-90:</strong> Category name dengan styling
+              (font-size 2.2rem, letter-spacing)
+            </li>
+            <li>
+              <strong>Line 91-93:</strong> Subtitle "Explore our [category]
+              selection"
+            </li>
+            <li><strong>Line 96-98:</strong> Badge menampilkan jumlah items</li>
+            <li>
+              <strong>Line 99:</strong> Arrow indicator (▼) yang rotate saat
+              collapse
+            </li>
+            <li>
+              <strong>Fungsi:</strong> Header yang interaktif untuk
+              expand/collapse menu items
+            </li>
+          </ul>
+
+          <h4>📋 Menu Items Grid (Line 106-151)</h4>
+          <ul>
+            <li>
+              <strong>Line 106:</strong> Collapsible div dengan ID dari config
+            </li>
+            <li>
+              <strong>Line 107:</strong> Responsive grid: 1 col mobile, 2 col
+              tablet, 3 col desktop, 4 col XL
+            </li>
+            <li>
+              <strong>Line 108:</strong> Loop melalui menu items dalam kategori
+            </li>
+            <li>
+              <strong>Line 111:</strong> Menu card dengan class
+              <code>feature-card-premium</code>
+            </li>
+            <li>
+              <strong>Line 113-127:</strong> Image section dengan:
+              <ul>
+                <li>
+                  Line 116-120: Check jika file exists, fallback ke logo.jpg
+                </li>
+                <li>
+                  Line 122-126: Image tag dengan lazy loading dan error handling
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Line 129-146:</strong> Card body dengan:
+              <ul>
+                <li>Line 130-132: Menu name (font-size 1.25rem)</li>
+                <li>Line 134-138: Description (conditional display)</li>
+                <li>Line 140-145: Price dengan format Rp number_format</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Styling:</strong> Hover effects, transitions, shadows
+              untuk premium look
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- FILE 6: CATEGORY CONFIG -->
+      <div class="file-section">
+        <h2>📄 File 6: config/category_config.php</h2>
+        <span class="badge badge-new">NEW FILE</span>
+
+        <div class="explanation">
+          <h4>🎯 Purpose:</h4>
+          <p>
+            File konfigurasi terpusat untuk mengatur urutan dan styling kategori
+            menu.
+          </p>
+
+          <h4>📋 Struktur Array:</h4>
+
+          <h4>1️⃣ Category Order (Line 5-19)</h4>
+          <pre>
+'category_order' => [
+    'Classic Coffee' => 1,
+    'Flavoured Latte' => 2,
+    'Signature' => 3,
+    ...
+]</pre
+          >
+          <ul>
+            <li>
+              <strong>Fungsi:</strong> Menentukan urutan tampilan kategori
+            </li>
+            <li>
+              <strong>Format:</strong> Key = nama kategori, Value = urutan
+              (1-13)
+            </li>
+            <li>
+              <strong>Usage:</strong> Digunakan untuk build SQL ORDER BY clause
+            </li>
+          </ul>
+
+          <h4>2️⃣ Category Styling (Line 22-114)</h4>
+          <pre>
+'categories' => [
+    'Classic Coffee' => [
+        'id' => 'category-classic-coffee',
+        'image' => 'assets/img/bg_coffee_classic.png',
+        'icon' => '☕',
+        'text' => 'white',
+        'custom_bg' => '#1a1a1a'
+    ],
+    ...
+]</pre
+          >
+          <ul>
+            <li>
+              <strong>id:</strong> Unique identifier untuk collapsible target
+              (kebab-case)
+            </li>
+            <li>
+              <strong>image:</strong> Path ke background image untuk category
+              header
+            </li>
+            <li>
+              <strong>icon:</strong> Emoji icon untuk visual representation
+            </li>
+            <li><strong>text:</strong> Text color (white/dark)</li>
+            <li><strong>custom_bg:</strong> Fallback background color</li>
+          </ul>
+
+          <h4>📦 Categories Defined:</h4>
+          <ol>
+            <li>Classic Coffee (☕) - bg_coffee_classic.png</li>
+            <li>Flavoured Latte (☕) - bg_latte_art.png</li>
+            <li>Signature (✨) - bg_signature.png</li>
+            <li>Manual Brew (🫖) - bg_manual_brew.png</li>
+            <li>Flavoured Tea (🍵) - bg_tea.png</li>
+            <li>Ice Blend (🧊) - bg_mocktail.png</li>
+            <li>Milk Based (🥛) - bg_milk_based.png</li>
+            <li>Mocktail (🍹) - bg_mocktail.png</li>
+            <li>Main Course (🍛) - bg_main_course.png</li>
+            <li>Pasta (🍝) - bg_pasta.png</li>
+            <li>Snacks (🍟) - bg_snacks.png</li>
+            <li>Toast (🍞) - bg_toast.png</li>
+            <li>Sweet Bites (🍰) - bg_sweet_bites.png</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- SUMMARY OF IMPROVEMENTS -->
+      <h2>🚀 Ringkasan Peningkatan</h2>
+
+      <div class="explanation">
+        <h4>1️⃣ Modularisasi & Maintainability</h4>
+        <ul>
+          <li>✅ Konfigurasi kategori dipindahkan ke file terpisah</li>
+          <li>✅ Database connection di-centralize di header</li>
+          <li>✅ Mudah untuk menambah/edit kategori tanpa touch code utama</li>
+          <li>✅ Separation of concerns: config vs logic vs presentation</li>
+        </ul>
+
+        <h4>2️⃣ User Experience</h4>
+        <ul>
+          <li>✅ Collapsible categories untuk better navigation</li>
+          <li>✅ Visual category headers dengan background images</li>
+          <li>✅ Responsive grid layout (1-4 columns)</li>
+          <li>✅ Hover effects dan smooth transitions</li>
+          <li>✅ Loading lazy untuk images</li>
+          <li>✅ Error handling untuk missing images</li>
+        </ul>
+
+        <h4>3️⃣ Design & Aesthetics</h4>
+        <ul>
+          <li>✅ Modern gradient backgrounds</li>
+          <li>✅ Premium card designs dengan shadows</li>
+          <li>✅ Consistent color scheme (Green-Cream theme)</li>
+          <li>✅ Typography improvements (letter-spacing, font-weights)</li>
+          <li>✅ Animated elements (fade-in, hover effects)</li>
+          <li>✅ Professional footer dengan 4 informative columns</li>
+        </ul>
+
+        <h4>4️⃣ Technical Improvements</h4>
+        <ul>
+          <li>✅ Custom SQL ordering dari config</li>
+          <li>✅ Bootstrap 5 components (collapse, grid, cards)</li>
+          <li>✅ Responsive meta viewport</li>
+          <li>✅ SEO-friendly title tags</li>
+          <li>✅ JavaScript untuk interactive features</li>
+          <li>✅ CSS custom properties (variables)</li>
+        </ul>
+
+        <h4>5️⃣ Code Quality</h4>
+        <ul>
+          <li>✅ Proper error handling (file_exists checks)</li>
+          <li>✅ SQL injection prevention (mysqli_real_escape_string)</li>
+          <li>✅ XSS prevention (htmlspecialchars)</li>
+          <li>✅ Fallback values untuk missing config</li>
+          <li>✅ Semantic HTML structure</li>
+          <li>✅ Comments untuk code documentation</li>
+        </ul>
+      </div>
+
+      <h2>📊 Metrics Comparison</h2>
+
+      <table class="comparison-table">
+        <tr>
+          <th>Metric</th>
+          <th>Old Code</th>
+          <th>New Code</th>
+          <th>Improvement</th>
+        </tr>
+        <tr>
+          <td>Total Lines of Code</td>
+          <td class="old-code">92 lines</td>
+          <td class="new-code">424 lines</td>
+          <td>+361% (lebih comprehensive)</td>
+        </tr>
+        <tr>
+          <td>Configuration Files</td>
+          <td class="old-code">0</td>
+          <td class="new-code">1</td>
+          <td>Better separation</td>
+        </tr>
+        <tr>
+          <td>Home Page Sections</td>
+          <td class="old-code">1</td>
+          <td class="new-code">3</td>
+          <td>+200% content</td>
+        </tr>
+        <tr>
+          <td>Footer Information</td>
+          <td class="old-code">1 line</td>
+          <td class="new-code">4 columns</td>
+          <td>Much more informative</td>
+        </tr>
+        <tr>
+          <td>Menu Display</td>
+          <td class="old-code">Flat list</td>
+          <td class="new-code">Categorized + Collapsible</td>
+          <td>Better UX</td>
+        </tr>
+        <tr>
+          <td>Responsive Design</td>
+          <td class="old-code">Basic</td>
+          <td class="new-code">Advanced (1-4 cols)</td>
+          <td>Mobile-first</td>
+        </tr>
+        <tr>
+          <td>Animations</td>
+          <td class="old-code">None</td>
+          <td class="new-code">Multiple (fade, hover, collapse)</td>
+          <td>Modern feel</td>
+        </tr>
+      </table>
+
+      <div class="summary" style="margin-top: 40px">
+        <h3>✨ Kesimpulan</h3>
+        <p>
+          Refactoring ini mengubah aplikasi dari simple monolithic structure
+          menjadi modern, modular, dan maintainable codebase. Peningkatan
+          signifikan pada user experience, design aesthetics, dan code quality.
+          Semua perubahan mengikuti best practices untuk web development modern
+          dengan fokus pada:
+        </p>
+        <ul>
+          <li>
+            <strong>Maintainability:</strong> Konfigurasi terpisah, modular
+            structure
+          </li>
+          <li>
+            <strong>Scalability:</strong> Mudah menambah kategori dan fitur baru
+          </li>
+          <li>
+            <strong>User Experience:</strong> Interactive, responsive, dan
+            visually appealing
+          </li>
+          <li><strong>Performance:</strong> Lazy loading, optimized queries</li>
+          <li><strong>Security:</strong> Input sanitization, XSS prevention</li>
+        </ul>
+      </div>
+
+      <button class="download-btn" onclick="window.print()">
+        📥 Download sebagai PDF
+      </button>
+
+      <p
+        style="
+          text-align: center;
+          color: #666;
+          margin-top: 40px;
+          padding-top: 20px;
+          border-top: 2px solid #eee;
+        "
+      >
+        <strong>Dokumentasi dibuat pada:</strong>
+        <?php echo date('d F Y, H:i'); ?>
+        WIB<br />
+        <strong>Project:</strong> Coffee Shop Admin Panel Refactoring
+      </p>
+    </div>
+  </body>
+</html>
